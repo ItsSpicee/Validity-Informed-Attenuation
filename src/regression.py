@@ -1,4 +1,4 @@
-"""
+﻿"""
 src/regression.py
 -----------------
 Stage 4: Emotion feature engineering (aggregation per review from clauses) + CatBoost regression.
@@ -18,7 +18,7 @@ from sklearn.model_selection import GroupKFold
 
 from constants import (
     CLAUSE_VECTORS,
-    ATC_EXTRACTED,
+    ABCC_EXTRACTED,
     FINAL_EMOTIONS,
     CATBOOST_FINAL_MODEL,
     FEATURE_IMPORTANCE,
@@ -36,7 +36,7 @@ from src.splits import heldout_rows, professor_split, train_rows
 
 def build_feature_matrix(
     clause_vectors_path=CLAUSE_VECTORS,
-    atc_path=ATC_EXTRACTED,
+    abcc_path=ABCC_EXTRACTED,
     output_path=FINAL_EMOTIONS,
 ) -> pd.DataFrame:
     """
@@ -70,9 +70,9 @@ def build_feature_matrix(
     meta = df[["review_id", "prof_ID", "rating"]].drop_duplicates()
     result = meta.merge(pivoted, on="review_id", how="left")
 
-    # Attach density metrics from ATC stage
+    # Attach density metrics from ABCC stage
     density_cols = ["review_id", "misc_d", "eff_d", "fair_d", "work_d"]
-    ped_df = pd.read_csv(atc_path)
+    ped_df = pd.read_csv(abcc_path)
     result = result.merge(ped_df[density_cols], on="review_id", how="left").fillna(0)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

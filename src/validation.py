@@ -1,4 +1,4 @@
-"""Three-expert attenuation validation, Fleiss' kappa and Wilson intervals.
+﻿"""Three-expert attenuation validation, Fleiss' kappa and Wilson intervals.
 
 Labels 1/2 select a review; 3 is non-directional (both valid). Blank ratings
 are missing. Kappa uses complete pairs before joining model deltas. Accuracy
@@ -16,7 +16,7 @@ from scipy import stats
 from constants import (
     ATTUNED_RATINGS, DATA_DIR, EXPERT_LABELS_PATH, MISC_D_COL,
     COARSE_DELTA_THRESHOLD, FINE_DELTA_MIN, FINE_DELTA_MAX,
-    REVIEWS_CLEANED, ATC_EXTRACTED, FINAL_EMOTIONS,
+    REVIEWS_CLEANED, ABCC_EXTRACTED, FINAL_EMOTIONS,
     NEG_EMOTIONS, POS_EMOTIONS,
 )
 
@@ -309,7 +309,7 @@ def _review_metadata(attuned):
                      "weighting_delta", "misc_d", "misc_pos_intensity", "misc_neg_intensity",
                      "total_misc_intensity", "is_heldout"]].copy()
     text = pd.read_csv(REVIEWS_CLEANED)[["review_id", "review"]]
-    topics = pd.read_csv(ATC_EXTRACTED)[["review_id", "instructional_effectiveness", "fairness", "workload", "misc"]]
+    topics = pd.read_csv(ABCC_EXTRACTED)[["review_id", "instructional_effectiveness", "fairness", "workload", "misc"]]
     emotions = _miscellaneous_emotion_summaries(pd.read_csv(FINAL_EMOTIONS))
     return (base.merge(text, on="review_id", how="left", validate="one_to_one")
                 .merge(topics, on="review_id", how="left", validate="one_to_one")

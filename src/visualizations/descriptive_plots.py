@@ -1,4 +1,4 @@
-"""
+﻿"""
 src/visualizations/descriptive_plots.py
 ----------------------------------------
 Descriptive visualizations of topic structure and emotion distributions.
@@ -25,7 +25,7 @@ from constants import (
     NEG_EMOTIONS,
     TOPIC_DISPLAY_NAMES,
     TOPIC_ABBREVIATIONS,
-    ATC_EXTRACTED,
+    ABCC_EXTRACTED,
     PROFESSORS_CLEANED
 )
 
@@ -269,13 +269,13 @@ def plot_text_length_statistics(reviews_df: pd.DataFrame) -> None:
     plt.tight_layout()
 
 
-def plot_dmisc_distribution(atc_df: pd.DataFrame) -> None:
-    mean_dmisc   = atc_df["misc_d"].mean()
-    median_dmisc = atc_df["misc_d"].median()
+def plot_dmisc_distribution(abcc_df: pd.DataFrame) -> None:
+    mean_dmisc   = abcc_df["misc_d"].mean()
+    median_dmisc = abcc_df["misc_d"].median()
 
     plt.figure(figsize=(10, 6))
     ax = sns.histplot(
-        atc_df["misc_d"],
+        abcc_df["misc_d"],
         bins=40,
         color="steelblue",
         kde=False,
@@ -302,7 +302,7 @@ def run() -> None:
     df         = _load_exploded()
     reviews_df = pd.read_csv(REVIEWS_TEXT)
     df_clauses = pd.read_parquet(CLAUSE_VECTORS)
-    atc_df = pd.read_csv(ATC_EXTRACTED)
+    abcc_df = pd.read_csv(ABCC_EXTRACTED)
     professors_df = pd.read_csv(PROFESSORS_CLEANED)
 
     print("  Plotting rating frequencies...")
@@ -321,7 +321,7 @@ def run() -> None:
     plot_emotion_heatmaps(df_clauses)
 
     print("  Plotting Dmisc distribution...")
-    plot_dmisc_distribution(atc_df)
+    plot_dmisc_distribution(abcc_df)
 
     print("  Plotting reviews per professor...")
     plot_reviews_per_professor(professors_df)

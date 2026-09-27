@@ -1,12 +1,12 @@
-"""
-src/atc.py
+﻿"""
+src/abcc.py
 ----------
-Stage 2: Clause extraction and aspect-term categorization (ATC).
+Stage 2: Clause extraction and Aspect-based Clause Categorization (ABCC).
 
 Produces:
   - clause_dataset.csv     (reviews with clause lists)
   - exploded_clauses.csv   (one row per clause with predicted topic)
-  - ATExtracted_reviews.csv (clause list for each category + density metrics per review)
+  - ABCCExtracted_reviews.csv (clause list for each category + density metrics per review)
 """
 
 import ast
@@ -24,7 +24,7 @@ from constants import (
     REVIEWS_TEXT,
     CLAUSE_DATASET,
     EXPLODED_CLAUSES,
-    ATC_EXTRACTED,
+    ABCC_EXTRACTED,
     TOPIC_DESCRIPTIONS,
     TOPICS,
     SIMILARITY_THRESHOLD,
@@ -186,7 +186,7 @@ def pivot_to_reviews(df_exploded: pd.DataFrame) -> pd.DataFrame:
 # ==============================================================================
 
 def run() -> None:
-    print("\n=== Stage 2: ATC ===")
+    print("\n=== Stage 2: ABCC ===")
 
     # --- Clause extraction ---
     print("Loading cleaned reviews...")
@@ -197,7 +197,7 @@ def run() -> None:
     df_raw.to_csv(CLAUSE_DATASET, index=False, quoting=csv.QUOTE_MINIMAL)
     print(f"  Saved: {CLAUSE_DATASET}")
 
-    # ------------------------ ATC --------------------
+    # ------------------------ ABCC --------------------
 
     # --- Clause Segmentation
     print("Loading clause dataset...")
@@ -225,8 +225,8 @@ def run() -> None:
     # --- Pivot + attach density ---
     df_final = pivot_to_reviews(df_exploded)
     df_final = compute_density(df_final)
-    df_final.to_csv(ATC_EXTRACTED, index=False)
-    print(f"  Saved: {ATC_EXTRACTED}")
+    df_final.to_csv(ABCC_EXTRACTED, index=False)
+    print(f"  Saved: {ABCC_EXTRACTED}")
 
 
 if __name__ == "__main__":

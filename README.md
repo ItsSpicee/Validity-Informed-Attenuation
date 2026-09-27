@@ -1,4 +1,4 @@
-# Validity-Informed Attenuation in Open-Ended Teaching Feedback
+﻿# Validity-Informed Attenuation in Open-Ended Teaching Feedback
 
 An auditable aspect-based sentiment analysis (ABSA) framework that examines rating sensitivity to explicit relevance criteria in open-ended teaching feedback. The method attenuates emotion features from clauses assigned outside a stated pedagogical taxonomy in proportion to their share of review text, then records the resulting prediction change in a fixed rating model. Original reviews and the classification and adjustment trail remain available for inspection.
 
@@ -7,11 +7,11 @@ An auditable aspect-based sentiment analysis (ABSA) framework that examines rati
 The framework processes open-ended teaching reviews through five core stages, with optional validation and robustness analyses:
 
 1. **Preprocessing** — cleans raw reviews (encoding repair, lowercase normalization, abbreviation expansion, punctuation standardization) and applies structural filters.
-2. **Aspect-Term Categorization (ATC)** — splits reviews into clauses using spaCy, embeds each clause with `all-mpnet-base-v2`, and assigns it to one of three pedagogical categories (Instructional Effectiveness, Fairness & Grading, Workload & Difficulty) or Miscellaneous via cosine similarity against topic descriptors.
+2. **Aspect-based Clause Categorization (ABCC)** — splits reviews into clauses using spaCy, embeds each clause with `all-mpnet-base-v2`, and assigns it to one of three pedagogical categories (Instructional Effectiveness, Fairness & Grading, Workload & Difficulty) or Miscellaneous via cosine similarity against topic descriptors.
 3. **Emotion Extraction** — runs each clause through a quantized RoBERTa-GoEmotions model to produce a 27-dimensional emotion probability vector (Neutral excluded).
 4. **Rating Regression** — trains a CatBoost model on topic-level emotion features and density metrics (112 features) with instructor-level grouped cross-validation, evaluated on held-out instructors.
 5. **Validity-Informed Attenuation** — down-weights Miscellaneous emotion features by ζ = 1 − D_misc, predicts baseline and attenuated ratings using the fixed model, and records the signed adjustment Δ per review.
-6. **ATC Validation** (optional) — inter-rater LLM agreement (Cohen's κ) and expert accuracy scoring against human-labelled clauses.
+6. **ABCC Validation** (optional) — inter-rater LLM agreement (Cohen's κ) and expert accuracy scoring against human-labelled clauses.
 7. **Attenuation Validation** (optional) — three-expert paired comparison with Fleiss' κ, Wilson intervals, density-only baseline, instructor recurrence audit, and discordant-pair identification.
 8. **Robustness** (opt-in) — permutation control, attenuation-exponent sensitivity, and instructor-level bootstrap.
 
@@ -25,11 +25,11 @@ The framework processes open-ended teaching reviews through five core stages, wi
 │
 ├── src/
 │   ├── preprocessing.py     # Stage 1: Data cleaning and text normalization
-│   ├── atc.py               # Stage 2: Clause extraction and topic categorization
+│   ├── abcc.py               # Stage 2: Clause extraction and clause categorization
 │   ├── sentiment.py         # Stage 3: RoBERTa-GoEmotions emotion extraction
 │   ├── regression.py        # Stage 4: Feature engineering and CatBoost training
 │   ├── attenuation.py       # Stage 5: Validity-informed rating adjustment
-│   ├── atc_validation.py    # Stage 6: ATC inter-rater agreement and expert accuracy
+│   ├── abcc_validation.py    # Stage 6: ABCC inter-rater agreement and expert accuracy
 │   ├── validation.py        # Stage 7: Expert attenuation validation
 │   ├── robustness.py        # Stage 8: Permutation control and sensitivity (opt-in)
 │   ├── splits.py            # Instructor-level train/test split
@@ -76,7 +76,7 @@ python pipeline.py --robustness
 python pipeline.py --visualize
 
 # Skip validation stages (no expert label files needed)
-python pipeline.py --skip-validation --skip-atc-validation
+python pipeline.py --skip-validation --skip-abcc-validation
 
 # Generate plots from existing outputs only
 python pipeline.py --visualize-only
@@ -85,7 +85,7 @@ python pipeline.py --visualize-only
 | Flag | Description |
 |------|-------------|
 | `--skip-validation` | Skip expert attenuation validation |
-| `--skip-atc-validation` | Skip ATC validation |
+| `--skip-abcc-validation` | Skip ABCC validation |
 | `--robustness` | Run permutation control and sensitivity analyses |
 | `--visualize` | Generate all plots after pipeline completes |
 | `--visualize-only` | Skip pipeline stages; generate plots from existing outputs |
@@ -94,11 +94,11 @@ Individual stages can be run independently given their required inputs exist:
 
 ```bash
 python -m src.preprocessing
-python -m src.atc
+python -m src.abcc
 python -m src.sentiment
 python -m src.regression
 python -m src.attenuation
-python -m src.atc_validation
+python -m src.abcc_validation
 python -m src.validation
 python -m src.robustness
 ```
@@ -115,16 +115,16 @@ The original corpus is not redistributed. The dataset must contain at minimum: a
 
 ### Optional validation files — `data/raw/`
 
-Required only when running validation stages. Use `--skip-validation` and `--skip-atc-validation` to bypass.
+Required only when running validation stages. Use `--skip-validation` and `--skip-abcc-validation` to bypass.
 
 | File | Required by | Description |
 |------|-------------|-------------|
 | `expert_labels.csv`, `expert2_labels.csv`, `expert3_labels.csv` | `validation.py` | Three experts' paired review judgments |
-| `atc_expert_labels.csv` | `atc_validation.py` | Expert-labelled clause categories |
-| `atc_predictions.csv` | `atc_validation.py` | ATC predictions for the labelled clause set |
-| `tau_selection.csv` | `atc_validation.py` | Tau threshold development set (overlap check) |
-| `grok.csv` | `atc_validation.py` | LLM clause categorizations for inter-rater agreement |
-| `gpt.csv` | `atc_validation.py` | LLM clause categorizations for inter-rater agreement |
+| `abcc_expert_labels.csv` | `abcc_validation.py` | Expert-labelled clause categories |
+| `abcc_predictions.csv` | `abcc_validation.py` | ABCC predictions for the labelled clause set |
+| `tau_selection.csv` | `abcc_validation.py` | Tau threshold development set (overlap check) |
+| `grok.csv` | `abcc_validation.py` | LLM clause categorizations for inter-rater agreement |
+| `gpt.csv` | `abcc_validation.py` | LLM clause categorizations for inter-rater agreement |
 
 ### Generated directories
 
@@ -141,7 +141,7 @@ Required only when running validation stages. Use `--skip-validation` and `--ski
 | `reviews_text_cleaned.csv` | 1 | Reviews after text normalization |
 | `clause_dataset.csv` | 2 | Reviews with extracted clause lists |
 | `exploded_clauses.csv` | 2 | One row per clause with predicted topic and similarity scores |
-| `ATExtracted_reviews.csv` | 2 | Pivoted clauses per review with density metrics |
+| `ABCCExtracted_reviews.csv` | 2 | Pivoted clauses per review with density metrics |
 | `final_clause_vectors.parquet` | 3 | Per-clause 28-dimensional GoEmotions probability vectors |
 | `final_emotions.csv` | 4 | Per-review feature matrix (112 features) |
 | `weighted_emotions.csv` | 5 | Feature matrix after Miscellaneous emotion down-weighting |
@@ -162,18 +162,18 @@ Validation and robustness stages print results to the terminal: accuracy with Wi
 
 ## Hardware Requirements & Estimated Runtimes
 
-No GPU is required. ATC embedding benefits from GPU; all other stages run on CPU.
+No GPU is required. ABCC embedding benefits from GPU; all other stages run on CPU.
 
 Runtimes below are measured on mid-range hardware (Intel i5-13600K, RTX 4070 Super).
 
 | Stage | Module | Estimated Runtime |
 |-------|--------|-------------------|
 | Preprocessing | `preprocessing.py` | 3.6 seconds |
-| ATC (clause extraction + embedding) | `atc.py` | 1.27 minutes (GPU) / 9 minutes (CPU) |
+| ABCC (clause extraction + embedding) | `abcc.py` | 1.27 minutes (GPU) / 9 minutes (CPU) |
 | Sentiment extraction | `sentiment.py` | 6.61 minutes |
 | Regression (5-fold CV + final model) | `regression.py` | 40 seconds |
 | Attenuation | `attenuation.py` | 3.6 seconds |
-| ATC Validation | `atc_validation.py` | 0.2 seconds |
+| ABCC Validation | `abcc_validation.py` | 0.2 seconds |
 | Validation | `validation.py` | 0.1 seconds |
 | Descriptive visualizations | `descriptive_plots.py` | 7.2 seconds |
 | Attenuation visualizations | `attenuation_plots.py` | 5.3 seconds |
@@ -218,7 +218,7 @@ Runtimes below are measured on mid-range hardware (Intel i5-13600K, RTX 4070 Sup
 
 > Note: PyTorch cu128 accounts for the majority of disk usage (~3.5 GB). If running CPU-only, the CPU PyTorch build is approximately 300 MB, reducing total disk usage to approximately 2.0 GB.
 
-**Memory:** peak memory usage occurs during the ATC embedding and sentiment extraction stages. Approximately 2–3 GB RAM is sufficient for datasets up to ~20,000 reviews.
+**Memory:** peak memory usage occurs during the ABCC embedding and sentiment extraction stages. Approximately 2–3 GB RAM is sufficient for datasets up to ~20,000 reviews.
 
 ## Ethical Considerations
 

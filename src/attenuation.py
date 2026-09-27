@@ -1,4 +1,4 @@
-"""
+﻿"""
 src/attenuation.py
 ------------------
 Stage 5: Validity-weighted attenuation and rating adjustment.

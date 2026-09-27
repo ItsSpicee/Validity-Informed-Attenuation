@@ -1,4 +1,4 @@
-"""
+﻿"""
 pipeline.py
 -----------
 Main entry point. Runs all pipeline stages in sequence.
@@ -6,7 +6,7 @@ Main entry point. Runs all pipeline stages in sequence.
 Usage:
     python pipeline.py
     python pipeline.py --skip-validation
-    python pipeline.py --skip-atc-validation
+    python pipeline.py --skip-abcc-validation
     python pipeline.py --robustness
     python pipeline.py --visualize
     python pipeline.py --visualize-only
@@ -21,8 +21,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from constants import DATA_DIR
 from src import (
-    preprocessing, atc, sentiment, regression, attenuation, validation,
-    atc_validation, robustness,
+    preprocessing, abcc, sentiment, regression, attenuation, validation,
+    abcc_validation, robustness,
 )
 from src.visualizations import attenuation_plots, descriptive_plots, correlation_plots
 
@@ -35,9 +35,9 @@ def parse_args() -> argparse.Namespace:
         help="Skip the attenuation expert validation stage",
     )
     parser.add_argument(
-        "--skip-atc-validation",
+        "--skip-abcc-validation",
         action="store_true",
-        help="Skip the ATC validation stage (requires grok.csv, gpt.csv, atc_expert_labels.csv)",
+        help="Skip the ABCC validation stage (requires grok.csv, gpt.csv, abcc_expert_labels.csv)",
     )
     parser.add_argument(
         "--robustness",
@@ -79,15 +79,15 @@ def main() -> None:
 
     if not args.visualize_only:
         _timed(preprocessing.run)
-        _timed(atc.run)
+        _timed(abcc.run)
         _timed(sentiment.run)
         _timed(regression.run)
         _timed(attenuation.run)
 
-        if not args.skip_atc_validation:
-            _timed(atc_validation.run)
+        if not args.skip_abcc_validation:
+            _timed(abcc_validation.run)
         else:
-            print(" Skipping ATC validation stage.\n")
+            print(" Skipping ABCC validation stage.\n")
 
         if not args.skip_validation:
             _timed(validation.run)

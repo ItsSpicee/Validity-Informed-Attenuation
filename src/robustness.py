@@ -1,4 +1,4 @@
-"""
+﻿"""
 src/robustness.py
 -----------------
 Stage 7: robustness analyses supporting Sections 4.3 and 4.4. Opt-in — this

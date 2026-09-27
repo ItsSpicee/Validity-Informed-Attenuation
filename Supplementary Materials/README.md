@@ -1,4 +1,4 @@
-# Supplementary Materials
+﻿# Supplementary Materials
 
 Materials referenced in the manuscript that are not included in the paper body.
 
@@ -18,8 +18,8 @@ Supplementary plots not included in the paper, organized by analysis stage.
 
 | Directory | Contents |
 |-----------|----------|
-| `Schematic_Diagrams/` | Pipeline schematic and ATC stage schematic illustrating the end-to-end framework and clause categorization process. |
-| `ATC/` | D_misc distribution variants, topic-combination frequencies, and topic-rating heatmap. |
+| `Schematic_Diagrams/` | Pipeline schematic and ABCC stage schematic illustrating the end-to-end framework and clause categorization process. |
+| `ABCC/` | D_misc distribution variants, topic-combination frequencies, and topic-rating heatmap. |
 | `roBERTa/` | RoBERTa-GoEmotions emotion probability heatmaps (all clauses, 1-star, and 5-star). |
 | `SHAP/` | SHAP beeswarm plot, feature importance, and percentage change in SHAP contributions after attenuation. |
 | `Attenuation Visuals/` | Attenuation delta distribution, instructor-level rating shift plots. |

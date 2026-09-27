@@ -1,4 +1,4 @@
-"""
+﻿"""
 constants.py
 ------------
 Single source for all configuration values, file paths,
@@ -27,7 +27,7 @@ REVIEWS_CLEANED    = DATA_DIR / "processed" / "reviews_cleaned.csv"
 REVIEWS_TEXT       = DATA_DIR / "processed" / "reviews_text_cleaned.csv"
 CLAUSE_DATASET     = DATA_DIR / "processed" / "clause_dataset.csv"
 EXPLODED_CLAUSES   = DATA_DIR / "processed" / "exploded_clauses.csv"
-ATC_EXTRACTED      = DATA_DIR / "processed" / "ATExtracted_reviews.csv"
+ABCC_EXTRACTED      = DATA_DIR / "processed" / "ABCCExtracted_reviews.csv"
 CLAUSE_VECTORS     = DATA_DIR / "processed" / "final_clause_vectors.parquet"
 FINAL_EMOTIONS     = DATA_DIR / "processed" / "final_emotions.csv"
 WEIGHTED_EMOTIONS  = DATA_DIR / "processed" / "weighted_emotions.csv"
@@ -49,7 +49,7 @@ FEATURE_IMPORTANCE   = MODELS_DIR / "final_feature_importance.csv"
 MIN_REVIEWS_PER_PROF = 8
 
 # ==============================================================================
-# ATC (Aspect Term Categorization)
+# ABCC (Aspect-based Clause Categorization)
 # ==============================================================================
 
 SIMILARITY_THRESHOLD = 0.25
@@ -225,9 +225,9 @@ EXPERT_LABELS_PATH = (
 )
 
 
-# ATC validation
-ATC_EXPERT_LABELS        = DATA_DIR / "raw" / "atc_expert_labels.csv"
-ATC_PREDICTIONS          = DATA_DIR / "raw" / "atc_predictions.csv"
+# ABCC validation
+ABCC_EXPERT_LABELS        = DATA_DIR / "raw" / "abcc_expert_labels.csv"
+ABCC_PREDICTIONS          = DATA_DIR / "raw" / "abcc_predictions.csv"
 TAU_SELECTION            = DATA_DIR / "raw" / "tau_selection.csv"
 GROK_LABELS              = DATA_DIR / "raw" / "grok.csv"
 GPT_LABELS               = DATA_DIR / "raw" / "gpt.csv"

@@ -1,4 +1,4 @@
-# Core data
+﻿# Core data
 pandas>=2.0
 numpy>=1.24             
 scipy>=1.11            # spearman, pearson r
@@ -14,7 +14,7 @@ shap>=0.44             # feature importance
 spacy>=3.7             # clause extraction
 ftfy>=6.1                   #encoding errors
 transformers>=4.38 
-sentence-transformers>=2.6  #aspect-term categorization
+sentence-transformers>=2.6  #Aspect-based Clause Categorization
 tokenizers>=0.19            #roBERTa
 huggingface-hub>=0.22       #roBERTa
 onnxruntime>=1.17           #roBERTa

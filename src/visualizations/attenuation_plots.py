@@ -1,4 +1,4 @@
-"""
+﻿"""
 src/visualizations/attenuation_plots.py
 ----------------------------------------
 Visualizations for the validity-weighted attenuation results.

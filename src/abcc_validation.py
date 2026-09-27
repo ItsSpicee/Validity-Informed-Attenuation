@@ -1,11 +1,11 @@
-"""
-src/atc_validation.py
+﻿"""
+src/abcc_validation.py
 ---------------------
-ATC validation: inter-rater LLM agreement and expert accuracy scoring.
+ABCC validation: inter-rater LLM agreement and expert accuracy scoring.
 
 Produces:
   - Cohen's Kappa between two LLM raters (Grok + GPT)
-  - Set-based accuracy of ATC predictions vs expert labels
+  - Set-based accuracy of ABCC predictions vs expert labels
   - Confusion matrix
   - Classification report for single-label clauses
 """
@@ -18,8 +18,8 @@ from sklearn.metrics import (
 )
 
 from constants import (
-    ATC_EXPERT_LABELS,
-    ATC_PREDICTIONS,
+    ABCC_EXPERT_LABELS,
+    ABCC_PREDICTIONS,
     GROK_LABELS,
     GPT_LABELS,
     TAU_SELECTION,
@@ -45,8 +45,8 @@ def _convert_numeric_labels(numbers) -> list[str]:
 
 
 def _load_merged(
-    pred_path=ATC_PREDICTIONS,
-    expert_path=ATC_EXPERT_LABELS,
+    pred_path=ABCC_PREDICTIONS,
+    expert_path=ABCC_EXPERT_LABELS,
 ) -> pd.DataFrame:
     preds_df  = pd.read_csv(pred_path)
     expert_df = pd.read_csv(expert_path)
@@ -165,17 +165,17 @@ def _report_classification(df: pd.DataFrame) -> None:
 
 def _report_tau_overlap() -> None:
     tau = pd.read_csv(TAU_SELECTION)
-    validation = pd.read_csv(ATC_PREDICTIONS)
+    validation = pd.read_csv(ABCC_PREDICTIONS)
     tau_ids = set(tau["review_id"].astype(int))
     validation_ids = set(validation["review_id"].astype(int))
     overlap = tau_ids & validation_ids
     print(f"\n  Tau development reviews:  {len(tau_ids)}")
-    print(f"  ATC validation reviews:  {len(validation_ids)}")
+    print(f"  ABCC validation reviews:  {len(validation_ids)}")
     print(f"  Shared review IDs:       {len(overlap)}")
 
 
 def run() -> None:
-    print("\n=== ATC Validation ===")
+    print("\n=== ABCC Validation ===")
 
     print("  Checking tau/validation set overlap...")
     _report_tau_overlap()

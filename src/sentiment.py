@@ -1,4 +1,4 @@
-"""
+﻿"""
 src/sentiment.py
 ----------------
 Stage 3: Per-clause emotion extraction using SamLowe/RoBERTa-GoEmotions (ONNX).
