@@ -183,6 +183,8 @@ Runtimes below are measured on mid-range hardware (Intel i5-13600K, RTX 4070 Sup
 **Total with GPU:** approximately 10 minutes.
 **Total CPU only:** approximately 17.1 minutes.
 
+Results may vary.
+
 ### Disk Space Requirements
 
 **Pipeline outputs** (`data/processed/` + `models/`): ~80 MB
