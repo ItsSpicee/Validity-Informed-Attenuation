@@ -59,7 +59,7 @@ python setup.py
 
 Two pretrained models are downloaded automatically on first run and cached locally:
 - `sentence-transformers/all-mpnet-base-v2` (~420 MB) — clause-topic embeddings
-- `SamLowe/roberta-base-go_emotions-onnx` (~80 MB) — clause-level emotion extraction
+- `SamLowe/roberta-base-go_emotions-onnx` (~499 MB) — clause-level emotion extraction
 
 ## Usage
 
